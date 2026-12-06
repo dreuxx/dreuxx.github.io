@@ -1,47 +1,33 @@
 {
   "name": "dreuxx.github.io",
   "homepage": "https://dreuxx.github.io",
-  "private": false,
+  "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist --nojekyll",
+    "og": "node scripts/render-og.cjs"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
-    "@react-three/drei": "^9.121.2",
-    "@react-three/fiber": "^8.17.12",
-    "framer-motion": "^12.0.0",
-    "maath": "^0.10.8",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
     "prop-types": "^15.8.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-parallax-tilt": "^1.7.272",
-    "react-router-dom": "^7.1.3",
-    "react-tilt": "^1.0.2",
-    "react-vertical-timeline-component": "^4.0.0",
-    "three": "^0.183.0",
-    "use": "^3.1.1"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
-    "@types/react": "^18.3.18",
-    "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^5.0.0",
-    "autoprefixer": "^10.5.0",
     "eslint": "^9.17.0",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^7.0.0",
     "eslint-plugin-react-refresh": "^0.5.0",
     "gh-pages": "^6.3.0",
     "globals": "^17.0.0",
-    "postcss": "^8.5.9",
-    "tailwindcss": "^3.4.17",
     "vite": "^7.0.0"
   }
 }

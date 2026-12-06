@@ -1,74 +1,55 @@
-# Personal Portfolio Website
+# dreuxx.github.io
 
-**Modern 3D Portfolio**
+Personal site of Giovanny Rodríguez: Live at <https://dreuxx.github.io>.
 
-> A responsive personal portfolio website featuring interactive 3D graphics, smooth animations, and a sleek design to showcase projects, skills, and professional experience.
+## Edit the content
 
-## Features
+All text lives in `src/data.js`: profile, measurements, highlights,
+projects, Kaggle record, experience, education, and skills. The
+components only lay it out.
 
-- 📊 **3D Graphics** - Interactive Three.js models (computers, Earth, tech balls)
-- 📱 **Fully Responsive** - Optimized for all device sizes
-- 🎭 **Smooth Animations** - Framer Motion animations throughout
-- 💼 **Project Showcase** - Detailed project cards with GitHub links
-- 📈 **Experience Timeline** - Vertical timeline of professional experience
-- 🛠️ **Tech Stack Display** - Interactive 3D tech ball visualizations
-- 📧 **Contact Form** - Functional form powered by EmailJS
-- 🌙 **Dark Theme** - Modern dark theme with gradient accents
+Every chart is drawn from the `measures` object in `src/data.js` by
+`src/components/Measure.jsx`. Bars start at zero and share one scale per
+chart. Take every number from the resume; `value` is what gets drawn,
+and `text` is what gets printed next to it (rounded as on the resume).
 
-## Tech Stack
+Search engines read the metadata in `index.html` (title, description,
+Open Graph tags and the JSON-LD block with the medals) and
+`public/sitemap.xml`. When a medal or a number changes, update the
+JSON-LD `award` list and the sitemap's `lastmod` too.
 
-### Frontend
-- **React 18.3** - UI library
-- **Vite** - Build tool and dev server
-- **React Router** - Client-side routing
+The hosted resume is `public/Giovanny_Rodriguez_CV.pdf`. Replace the file
+to update it; keep the name so every link still works.
 
-### 3D Graphics & Animations
-- **Three.js** - 3D graphics library
-- **@react-three/fiber** - React renderer for Three.js
-- **@react-three/drei** - Helpers for react-three-fiber
-- **Framer Motion** - Animation library
-
-### Styling
-- **Tailwind CSS** - Utility-first CSS framework
-- **PostCSS** - CSS processing
-
-### Utilities
-- **EmailJS** - Email service for contact form
-- **React Tilt** - Tilt effect on hover
-- **React Vertical Timeline** - Experience timeline component
-
-## Project Structure
+The link preview `public/og.png` is rendered from `scripts/og.html`. Its
+numbers and bar widths are written by hand, so update them when the kernel
+or decode-step numbers in `src/data.js` change:
 
 ```bash
-src/
-├── components/        # React components
-│   ├── canvas/       # Three.js canvas components
-│   │   ├── Ball.jsx      # Tech ball component
-│   │   ├── Computers.jsx # 3D computer model
-│   │   ├── Earth.jsx     # 3D Earth model
-│   │   └── Stars.jsx     # Animated stars background
-│   ├── About.jsx     # About section
-│   ├── Contact.jsx  # Contact form
-│   ├── Experience.jsx # Experience timeline
-│   ├── Hero.jsx      # Hero section
-│   ├── Navbar.jsx    # Navigation bar
-│   ├── Tech.jsx      # Tech stack display
-│   └── Works.jsx     # Projects showcase
-├── constants/        # Data and configuration
-├── hoc/             # Higher-order components
-├── styles/          # Style configurations
-├── utils/           # Utility functions
-└── assets/          # Images and static assets
+npm run og   # needs Playwright with Chromium installed
 ```
 
-## Author
+## Run and deploy
 
-**Giovanny Rodríguez**
+```bash
+npm install
+npm run dev      # local preview at http://localhost:5173
+npm run lint
+npm run build    # builds dist/ and prerenders the page into dist/index.html
+npm run deploy   # builds, then publishes dist/ to the gh-pages branch
+```
 
-- GitHub: [@dreuxx](https://github.com/dreuxx)
-- LinkedIn: [giovannyr](https://www.linkedin.com/in/giovannyr/)
-- Kaggle: [giovannyrodrguez](https://www.kaggle.com/giovannyrodrguez)
+GitHub Pages must serve from the `gh-pages` branch, root folder
+(Settings → Pages → Deploy from a branch). `.github/workflows/ci.yml`
+runs lint and build on every push to `main`.
 
----
+## Stack
 
-⭐ If you like this project, please give it a star on GitHub!
+React 18 and Vite. The page is prerendered at build time
+(`src/entry-server.jsx`, `scripts/prerender.mjs`), so its content is in
+the HTML without JavaScript; React then hydrates it. One self-hosted,
+preloaded font. Charts are hand-written HTML tables and CSS. No trackers
+and no third-party requests at runtime.
+
+Instrument Sans © The Instrument Sans Project Authors, SIL Open Font
+License 1.1, via Fontsource.
